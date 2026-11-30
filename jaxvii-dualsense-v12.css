@@ -1,0 +1,97 @@
+/* JAXVII DualSense V10 — native GamepadViewer geometry + custom vector sprites */
+@import url("https://yurius564.github.io/GamepadViewerDualSense/default.css");
+
+/* Keep the V7 centre position unchanged. */
+.controller.edit {
+  position: fixed !important;
+  left: 50% !important;
+  top: 50% !important;
+  right: auto !important;
+  bottom: auto !important;
+  margin: 0 !important;
+  transform: translate(-50%, -50%) !important;
+  filter:
+    drop-shadow(0 0 1px rgba(255,255,255,.7))
+    drop-shadow(0 0 5px rgba(255,255,255,.18))
+    drop-shadow(0 5px 10px rgba(0,0,0,.25));
+  z-index: 9999 !important;
+}
+
+/* Replace only the sprite artwork, preserving the original live layout/state CSS. */
+:root {
+  --face-svg: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMzlweCIgaGVpZ2h0PSIxMTdweCIgdmlld0JveD0iMCAwIDE3OSA4OCI+CjxnIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CjwhLS0gTm9ybWFsOiBibGFjayBjYXBzLCBjcmlzcCB3aGl0ZSBQbGF5U3RhdGlvbiBtYXJrcyAtLT4KPGcgZmlsbD0iIzA4MDgwOCIgc3Ryb2tlPSIjZjRmNGY0IiBzdHJva2Utd2lkdGg9IjIuMyI+CjxjaXJjbGUgY3g9IjIyLjMzOSIgY3k9IjIxLjg3NSIgcj0iMjEuMCIvPgo8Y2lyY2xlIGN4PSI2Ny4wMTciIGN5PSIyMS44NzUiIHI9IjIxLjAiLz4KPGNpcmNsZSBjeD0iMTExLjY5NiIgY3k9IjIxLjg3NSIgcj0iMjEuMCIvPgo8Y2lyY2xlIGN4PSIxNTYuMzc0IiBjeT0iMjEuODc1IiByPSIyMS4wIi8+CjwvZz4KPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMuMiI+CjwhLS0gWCAtLT4KPHBhdGggZD0iTTExLjUgMTEgTDMzLjIgMzIuNyBNMzMuMiAxMSBMMTEuNSAzMi43Ii8+CjwhLS0gQ2lyY2xlIC0tPgo8Y2lyY2xlIGN4PSI2Ny4wMTciIGN5PSIyMS44NzUiIHI9IjEyLjIiLz4KPCEtLSBTcXVhcmUgLS0+CjxyZWN0IHg9IjEwMC4xIiB5PSIxMC4zIiB3aWR0aD0iMjMuMiIgaGVpZ2h0PSIyMy4yIiByeD0iMSIvPgo8IS0tIFRyaWFuZ2xlIC0tPgo8cGF0aCBkPSJNMTU2LjM3NCA4LjggTDE2OS43IDMyLjAgTDE0My4wIDMyLjAgWiIvPgo8L2c+CjwhLS0gUHJlc3NlZDogd2hpdGUgY2FwcywgYmxhY2sgbWFya3MgLS0+CjxnIGZpbGw9IiNmNWY1ZjUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjgiPgo8Y2lyY2xlIGN4PSIyMi4zMzkiIGN5PSI2NS42MjUiIHI9IjIxLjAiLz4KPGNpcmNsZSBjeD0iNjcuMDE3IiBjeT0iNjUuNjI1IiByPSIyMS4wIi8+CjxjaXJjbGUgY3g9IjExMS42OTYiIGN5PSI2NS42MjUiIHI9IjIxLjAiLz4KPGNpcmNsZSBjeD0iMTU2LjM3NCIgY3k9IjY1LjYyNSIgcj0iMjEuMCIvPgo8L2c+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzA4MDgwOCIgc3Ryb2tlLXdpZHRoPSIzLjIiPgo8cGF0aCBkPSJNMTEuNSA1NC44IEwzMy4yIDc2LjUgTTMzLjIgNTQuOCBMMTEuNSA3Ni41Ii8+CjxjaXJjbGUgY3g9IjY3LjAxNyIgY3k9IjY1LjYyNSIgcj0iMTIuMiIvPgo8cmVjdCB4PSIxMDAuMSIgeT0iNTQuMCIgd2lkdGg9IjIzLjIiIGhlaWdodD0iMjMuMiIgcng9IjEiLz4KPHBhdGggZD0iTTE1Ni4zNzQgNTIuNSBMMTY5LjcgNzUuNyBMMTQzLjAgNzUuNyBaIi8+CjwvZz4KPC9nPjwvc3ZnPg==");
+  --dpad-svg: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTlweCIgaGVpZ2h0PSIxNDNweCIgdmlld0JveD0iMCAwIDE5NCAxMDciPgo8ZyBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KPCEtLSBOb3JtYWw6IGJsYWNrIGRpcmVjdGlvbmFsIGtleXMgd2l0aCB3aGl0ZSBlZGdlcyAtLT4KPGcgZmlsbD0iIzA4MDgwOCIgc3Ryb2tlPSIjZjJmMmYyIiBzdHJva2Utd2lkdGg9IjIiPgo8cGF0aCBkPSJNMTUuMDM2IDIuOTYzIEMxOC43MzkgLTAuOTg4IDI1LjAxMSAtMC45ODggMjguNzE0IDIuOTYzIEw0MS4yMTQgMTYuMjk2IEM0Mi44NDMgMTguMDM0IDQzLjc1IDIwLjMyNyA0My43NSAyMi43MDkgTDQzLjc1IDQzLjk4NyBDNDMuNzUgNDkuMTY0IDM5LjU1MiA1My4zNjIgMzQuMzc1IDUzLjM2MiBMOS4zNzUgNTMuMzYyIEM0LjE5OCA1My4zNjIgMCA0OS4xNjQgMCA0My45ODcgTDAgMjIuNzA5IEMwIDIwLjMyNyAuOTA3IDE4LjAzNCAyLjUzNiAxNi4yOTYgWiIvPgo8cGF0aCBkPSJNNzIuNDY0IDUwLjM5OSBDNjguNzYxIDU0LjM0OSA2Mi40ODkgNTQuMzQ5IDU4Ljc4NiA1MC4zOTkgTDQ2LjI4NiAzNy4wNjUgQzQ0LjY1NyAzNS4zMjggNDMuNzUgMzMuMDM1IDQzLjc1IDMwLjY1MyBMNDMuNzUgOS4zNzUgQzQzLjc1IDQuMTk4IDQ3Ljk0OCAwIDUzLjEyNSAwIEw3OC4xMjUgMCBDODMuMzAyIDAgODcuNSA0LjE5OCA4Ny41IDkuMzc1IEw4Ny41IDMwLjY1MyBDODcuNSAzMy4wMzUgODYuNTkzIDM1LjMyOCA4NC45NjQgMzcuMDY1IFoiLz4KPHBhdGggZD0iTTEzNy44OTkgMTUuMDM2IEMxNDEuODQ5IDE4LjczOSAxNDEuODQ5IDI1LjAxMSAxMzcuODk5IDI4LjcxNCBMMTI0LjU2NiA0MS4yMTQgQzEyMi44MjcgNDIuODQzIDEyMC41MzUgNDMuNzUgMTE4LjE1MyA0My43NSBMOTYuODc1IDQzLjc1IEM5MS42OTggNDMuNzUgODcuNSAzOS41NTIgODcuNSAzNC4zNzUgTDg3LjUgOS4zNzUgQzg3LjUgNC4xOTggOTEuNjk4IDAgOTYuODc1IDAgTDExOC4xNTMgMCBDMTIwLjUzNSAwIDEyMi44MjcgLjkwNiAxMjQuNTY2IDIuNTM2IFoiLz4KPHBhdGggZD0iTTE0My42MDEgMjguNzE0IEMxMzkuNjUxIDI1LjAxMSAxMzkuNjUxIDE4LjczOSAxNDMuNjAxIDE1LjAzNiBMMTU2LjkzNCAyLjUzNiBDMTU4LjY3MiAuOTA2IDE2MC45NjUgMCAxNjMuMzQ3IDAgTDE4NC42MjUgMCBDMTg5LjgwMiAwIDE5NCA0LjE5OCAxOTQgOS4zNzUgTDE5NCAzNC4zNzUgQzE5NCAzOS41NTIgMTg5LjgwMiA0My43NSAxODQuNjI1IDQzLjc1IEwxNjMuMzQ3IDQzLjc1IEMxNjAuOTY1IDQzLjc1IDE1OC42NzIgNDIuODQzIDE1Ni45MzQgNDEuMjE0IFoiLz4KPC9nPgo8IS0tIFByZXNzZWQgc3RhdGU6IGxpZ2h0IGtleXMsIGRhcmsgZWRnZXMgLS0+CjxnIGZpbGw9IiNmNWY1ZjUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjUiPgo8cGF0aCBkPSJNMTUuMDM2IDU2LjMyNSBDMTguNzM5IDUyLjM3NCAyNS4wMTEgNTIuMzc0IDI4LjcxNCA1Ni4zMjUgTDQxLjIxNCA2OS42NTggQzQyLjg0MyA3MS4zOTYgNDMuNzUgNzMuNjg4IDQzLjc1IDc2LjA3IEw0My43NSA5Ny4zNDggQzQzLjc1IDEwMi41MjYgMzkuNTUyIDEwNi43MjMgMzQuMzc1IDEwNi43MjMgTDkuMzc1IDEwNi43MjMgQzQuMTk4IDEwNi43MjMgMCAxMDIuNTI2IDAgOTcuMzQ4IEwwIDc2LjA3IEMwIDczLjY4OCAuOTA3IDcxLjM5NiAyLjUzNiA2OS42NTggWiIvPgo8cGF0aCBkPSJNNzIuNDY0IDEwMy43NiBDNjguNzYxIDEwNy43MTEgNjIuNDg5IDEwNy43MTEgNTguNzg2IDEwMy43NiBMNDYuMjg2IDkwLjQyNyBDNDQuNjU3IDg4LjY4OSA0My43NSA4Ni4zOTcgNDMuNzUgODQuMDE1IEw0My43NSA2Mi43MzcgQzQzLjc1IDU3LjU1OSA0Ny45NDggNTMuMzYyIDUzLjEyNSA1My4zNjIgTDc4LjEyNSA1My4zNjIgQzgzLjMwMiA1My4zNjIgODcuNSA1Ny41NTkgODcuNSA2Mi43MzcgTDg3LjUgODQuMDE1IEM4Ny41IDg2LjM5NyA4Ni41OTMgODguNjg5IDg0Ljk2NCA5MC40MjcgWiIvPgo8cGF0aCBkPSJNMTM3Ljg5OSA2OC4zOTcgQzE0MS44NDkgNzIuMTAxIDE0MS44NDkgNzguMzcyIDEzNy44OTkgODIuMDc2IEwxMjQuNTY2IDk0LjU3NiBDMTIyLjgyNyA5Ni4yMDUgMTIwLjUzNSA5Ny4xMTIgMTE4LjE1MyA5Ny4xMTIgTDk2Ljg3NSA5Ny4xMTIgQzkxLjY5OCA5Ny4xMTIgODcuNSA5Mi45MTQgODcuNSA4Ny43MzcgTDg3LjUgNjIuNzM3IEM4Ny41IDU3LjU1OSA5MS42OTggNTMuMzYyIDk2Ljg3NSA1My4zNjIgTDExOC4xNTMgNTMuMzYyIEMxMjAuNTM1IDUzLjM2MiAxMjIuODI3IDU0LjI2OCAxMjQuNTY2IDU1Ljg5NyBaIi8+CjxwYXRoIGQ9Ik0xNDMuNjAxIDgyLjA3NiBDMTM5LjY1MSA3OC4zNzIgMTM5LjY1MSA3Mi4xMDEgMTQzLjYwMSA2OC4zOTcgTDE1Ni45MzQgNTUuODk3IEMxNTguNjczIDU0LjI2OCAxNjAuOTY1IDUzLjM2MiAxNjMuMzQ3IDUzLjM2MiBMMTg0LjYyNSA1My4zNjIgQzE4OS44MDIgNTMuMzYyIDE5NCA1Ny41NTkgMTk0IDYyLjczNyBMMTk0IDg3LjczNyBDMTk0IDkyLjkxNCAxODkuODAyIDk3LjExMiAxODQuNjI1IDk3LjExMiBMMTYzLjM0NyA5Ny4xMTIgQzE2MC45NjUgOTcuMTEyIDE1OC42NzMgOTYuMjA1IDE1Ni45MzQgOTQuNTc2IFoiLz4KPC9nPgo8L2c+PC9zdmc+");
+}
+
+/* Touchpad branding panel. */
+.controller.edit .touchpad {
+  background: linear-gradient(145deg, #171717, #050505) !important;
+  border: 3px solid rgba(248,248,248,.96);
+  border-radius: 20px;
+  box-sizing: border-box;
+  box-shadow:
+    0 0 5px rgba(255,255,255,.55),
+    0 0 13px rgba(255,255,255,.16),
+    inset 0 0 12px rgba(255,255,255,.04);
+  overflow: hidden;
+}
+.controller.edit .touchpad::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgNTIwIDEyMCI+CjxkZWZzPgogPGZpbHRlciBpZD0iZ2xvdyIgeD0iLTMwJSIgeT0iLTQwJSIgd2lkdGg9IjE2MCUiIGhlaWdodD0iMTgwJSI+CiAgPGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iMy4yIiByZXN1bHQ9ImJsdXIiLz4KICA8ZmVNZXJnZT48ZmVNZXJnZU5vZGUgaW49ImJsdXIiLz48ZmVNZXJnZU5vZGUgaW49IlNvdXJjZUdyYXBoaWMiLz48L2ZlTWVyZ2U+CiA8L2ZpbHRlcj4KPC9kZWZzPgo8ZyBmaWx0ZXI9InVybCgjZ2xvdykiPgogPHRleHQgeD0iMjYwIiB5PSI4NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIKICAgICAgIGZvbnQtZmFtaWx5PSJBcmlhbCBCbGFjaywgSW1wYWN0LCBzYW5zLXNlcmlmIgogICAgICAgZm9udC1zaXplPSI4MyIgZm9udC13ZWlnaHQ9IjkwMCIgZm9udC1zdHlsZT0iaXRhbGljIgogICAgICAgbGV0dGVyLXNwYWNpbmc9Ii0yIiB0ZXh0TGVuZ3RoPSI0NDgiIGxlbmd0aEFkanVzdD0ic3BhY2luZ0FuZEdseXBocyIKICAgICAgIGZpbGw9IiMwNTA1MDUiIHN0cm9rZT0iIzA1MDUwNSIgc3Ryb2tlLXdpZHRoPSIxMSIgcGFpbnQtb3JkZXI9InN0cm9rZSBmaWxsIj5KQVhWSUk8L3RleHQ+CiA8dGV4dCB4PSIyNjAiIHk9Ijg2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIgogICAgICAgZm9udC1mYW1pbHk9IkFyaWFsIEJsYWNrLCBJbXBhY3QsIHNhbnMtc2VyaWYiCiAgICAgICBmb250LXNpemU9IjgzIiBmb250LXdlaWdodD0iOTAwIiBmb250LXN0eWxlPSJpdGFsaWMiCiAgICAgICBsZXR0ZXItc3BhY2luZz0iLTIiIHRleHRMZW5ndGg9IjQ0OCIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nQW5kR2x5cGhzIgogICAgICAgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjEuNCI+SkFYVklJPC90ZXh0Pgo8L2c+Cjwvc3ZnPg==");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 76% auto;
+  filter: drop-shadow(0 0 4px rgba(255,255,255,.55));
+  pointer-events: none;
+}
+
+/* Use the source skin's curved bumper artwork, visible subtly at rest. */
+.controller.edit .bumper {
+  opacity: .22 !important;
+  filter: drop-shadow(0 0 2px rgba(255,255,255,.35));
+}
+.controller.edit .bumper.pressed {
+  opacity: 1 !important;
+  filter: drop-shadow(0 0 5px rgba(255,255,255,.8));
+}
+
+/* Slight highlight on native stick art; preserve original movement states. */
+.controller.edit .stick {
+  filter: drop-shadow(0 0 3px rgba(255,255,255,.18));
+}
+.controller.edit .stick.pressed {
+  filter: drop-shadow(0 0 5px rgba(255,255,255,.6));
+}
+
+/* Native shoulder trigger art only lights when the trigger is pressed. */
+.controller.edit .trigger {
+  opacity: 0 !important;
+}
+.controller.edit .trigger.pressed {
+  opacity: .92 !important;
+  filter: drop-shadow(0 0 5px rgba(255,255,255,.72));
+}
+
+
+/* V12: remove the touchpad panel completely.
+   Leave only the JAXVII wordmark floating over the controller shell. */
+.controller.edit .touchpad {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  outline: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+
+.controller.edit .touchpad::after {
+  background-color: transparent !important;
+  background-size: 76% auto !important;
+  filter:
+    drop-shadow(0 0 2px rgba(255,255,255,.85))
+    drop-shadow(0 0 7px rgba(255,255,255,.35)) !important;
+}
