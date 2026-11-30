@@ -1,29 +1,31 @@
-/* JAXVII DualSense skin — GamepadViewer custom CSS */
-@import url("https://yurius564.github.io/GamepadViewerDualSense/default.css");
-
-/* Transparent page for OBS */
-html, body {
-  margin: 0 !important;
-  padding: 0 !important;
-  background: transparent !important;
-  overflow: hidden !important;
+  filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.28));
 }
 
-/* Monochrome matte finish */
-.controller.edit {
-  filter: grayscale(1) contrast(1.12) drop-shadow(0 8px 14px rgba(0, 0, 0, 0.28));
-}
-
-/* JAXVII branding on the touchpad */
+/* JAXVII touchpad badge */
 .controller.edit .touchpad {
-  background-color: rgba(8, 8, 8, 0.96);
-  border: 2px solid rgba(255, 255, 255, 0.78);
+  background-color: rgba(5, 5, 5, 0.98);
+  border: 2px solid rgba(255, 255, 255, 0.92);
   border-radius: 18px;
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.10),
-    0 0 10px rgba(255, 255, 255, 0.10);
+    inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+    0 0 7px rgba(255, 255, 255, 0.30),
+    0 0 18px rgba(255, 255, 255, 0.12);
   box-sizing: border-box;
   overflow: hidden;
+}
+
+.controller.edit .touchpad::before {
+  content: "";
+  position: absolute;
+  left: 32%;
+  right: 32%;
+  bottom: 27%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 0 5px rgba(255, 255, 255, 0.95),
+    0 0 12px rgba(255, 255, 255, 0.48);
+  pointer-events: none;
 }
 
 .controller.edit .touchpad::after {
@@ -34,25 +36,39 @@ html, body {
   align-items: center;
   justify-content: center;
   color: #fff;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 25px;
+  font-family: "Arial Black", Arial, Helvetica, sans-serif;
+  font-size: 31px;
   font-weight: 900;
-  letter-spacing: 7px;
+  letter-spacing: 5px;
   line-height: 1;
-  text-shadow: 0 1px 8px rgba(255, 255, 255, 0.28);
+  transform: translateY(-7px) skewX(-5deg);
+  text-shadow:
+    0 0 3px rgba(255, 255, 255, 0.95),
+    0 0 9px rgba(255, 255, 255, 0.65),
+    0 0 18px rgba(255, 255, 255, 0.30);
   pointer-events: none;
 }
 
-/* Highlight live button, stick, bumper and trigger presses */
+/* Bright white neon response while controls are pressed */
 .controller.edit .button.pressed,
-.controller.edit .face.pressed,
+.controller.edit .face.pressed {
+  filter:
+    invert(1)
+    brightness(1.5)
+    drop-shadow(0 0 7px rgba(255, 255, 255, 0.95))
+    drop-shadow(0 0 13px rgba(255, 255, 255, 0.55));
+}
+
 .controller.edit .stick.pressed,
 .controller.edit .bumper.pressed,
 .controller.edit .trigger.pressed,
 .controller.edit .back.pressed,
 .controller.edit .start.pressed,
 .controller.edit .meta.pressed {
-  filter: brightness(1.45) drop-shadow(0 0 7px rgba(255, 255, 255, 0.85));
+  filter:
+    brightness(1.5)
+    drop-shadow(0 0 7px rgba(255, 255, 255, 0.95))
+    drop-shadow(0 0 13px rgba(255, 255, 255, 0.45));
 }
 
 .controller.edit .trigger.pressed {
