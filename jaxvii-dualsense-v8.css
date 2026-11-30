@@ -1,0 +1,219 @@
+/* JAXVII DualSense V8 — preserve V7 centring, refine controls */
+@import url("https://yurius564.github.io/GamepadViewerDualSense/default.css");
+
+html, body {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  overflow: hidden !important;
+}
+
+/* KEEP V7 positioning exactly: fixed centre of the overlay canvas. */
+.controller.edit {
+  position: fixed !important;
+  left: 50% !important;
+  top: 50% !important;
+  right: auto !important;
+  bottom: auto !important;
+  margin: 0 !important;
+  transform: translate(-50%, -50%) !important;
+  filter:
+    drop-shadow(0 0 2px rgba(255,255,255,.48))
+    drop-shadow(0 5px 10px rgba(0,0,0,.25));
+  z-index: 9999 !important;
+}
+
+/* Touchpad branding: sharper, more angular italic wordmark. */
+.controller.edit .touchpad {
+  background: linear-gradient(145deg, #171717, #050505) !important;
+  border: 3px solid rgba(245,245,245,.95);
+  border-radius: 20px;
+  box-sizing: border-box;
+  box-shadow:
+    0 0 5px rgba(255,255,255,.55),
+    0 0 12px rgba(255,255,255,.16),
+    inset 0 0 12px rgba(255,255,255,.04);
+  overflow: hidden;
+}
+.controller.edit .touchpad::after {
+  content: "JAXVII";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-family: Impact, "Arial Black", Arial, sans-serif;
+  font-size: 40px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -1px;
+  line-height: 1;
+  transform: skewX(-12deg) scaleX(1.08);
+  -webkit-text-stroke: .6px rgba(255,255,255,.95);
+  text-shadow:
+    0 0 3px rgba(255,255,255,.9),
+    0 0 9px rgba(255,255,255,.55),
+    0 0 18px rgba(255,255,255,.22);
+  pointer-events: none;
+}
+
+/* Face buttons: black circular caps, bright white rims, custom-drawn symbols.
+   The original .a/.b/.x/.y positions and live pressed classes are retained. */
+.controller.edit .abxy .button {
+  position: absolute;
+  background: #080808 !important;
+  background-image: none !important;
+  border: 2.5px solid #ededed;
+  border-radius: 50%;
+  box-sizing: border-box;
+  box-shadow:
+    0 0 4px rgba(255,255,255,.32),
+    inset 0 0 0 1px rgba(255,255,255,.04);
+}
+.controller.edit .abxy .button::before,
+.controller.edit .abxy .button::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  pointer-events: none;
+}
+
+/* Cross */
+.controller.edit .abxy .a::before,
+.controller.edit .abxy .a::after {
+  width: 27px;
+  height: 3px;
+  border-radius: 2px;
+  background: #fff;
+}
+.controller.edit .abxy .a::before {
+  transform: translate(-50%,-50%) rotate(45deg);
+}
+.controller.edit .abxy .a::after {
+  transform: translate(-50%,-50%) rotate(-45deg);
+}
+
+/* Circle */
+.controller.edit .abxy .b::after {
+  width: 23px;
+  height: 23px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  box-sizing: border-box;
+  transform: translate(-50%,-50%);
+}
+
+/* Square */
+.controller.edit .abxy .x::after {
+  width: 21px;
+  height: 21px;
+  border: 3px solid #fff;
+  border-radius: 1px;
+  box-sizing: border-box;
+  transform: translate(-50%,-50%);
+}
+
+/* Triangle: white outer triangle with a black inset. */
+.controller.edit .abxy .y::after {
+  width: 25px;
+  height: 23px;
+  background: #fff;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  transform: translate(-50%,-50%);
+}
+.controller.edit .abxy .y::before {
+  width: 15px;
+  height: 14px;
+  background: #080808;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  transform: translate(-50%,-28%);
+}
+
+/* D-pad: restore the original DualSense sprite and its built-in live states.
+   The sprite contains the four correctly shaped keys; a tiny white halo
+   separates them from the black controller without adding box borders. */
+.controller.edit .dpad .face {
+  background-image: var(--dpad-svg) !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  filter:
+    drop-shadow(0 0 1px rgba(255,255,255,.82))
+    drop-shadow(0 0 3px rgba(255,255,255,.16));
+}
+.controller.edit .dpad .face::before,
+.controller.edit .dpad .face::after {
+  content: none !important;
+}
+.controller.edit .dpad .face.pressed {
+  filter:
+    drop-shadow(0 0 3px rgba(255,255,255,.9))
+    drop-shadow(0 0 8px rgba(255,255,255,.35));
+}
+
+/* Analogue sticks: retain the dark centres and fine white rings. */
+.controller.edit .stick {
+  background: radial-gradient(circle, #292929 0 48%, #090909 51% 65%, #e5e5e5 67% 71%, #090909 73%) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 50%;
+  box-sizing: border-box;
+  box-shadow: 0 0 5px rgba(255,255,255,.25);
+}
+
+/* Bumpers: restore the original shaped artwork.
+   No CSS border, radius, or background block — this removes the odd boxes. */
+.controller.edit .bumper {
+  background: var(--bumper-svg) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  box-sizing: border-box;
+  opacity: 0 !important;
+  filter: none !important;
+}
+.controller.edit .bumper.pressed {
+  opacity: 1 !important;
+  filter: drop-shadow(0 0 4px rgba(255,255,255,.72)) !important;
+}
+
+/* Triggers: keep the native trigger art hidden until pressed. */
+.controller.edit .trigger {
+  opacity: 0 !important;
+  filter: none !important;
+}
+.controller.edit .trigger.pressed {
+  opacity: 1 !important;
+  filter: drop-shadow(0 0 5px rgba(255,255,255,.72)) !important;
+}
+
+/* Soft live feedback without changing the normal button artwork. */
+.controller.edit .abxy .button.pressed {
+  background: #dcdcdc !important;
+  box-shadow:
+    0 0 6px rgba(255,255,255,.82),
+    0 0 13px rgba(255,255,255,.3);
+}
+.controller.edit .abxy .button.pressed::before,
+.controller.edit .abxy .button.pressed::after {
+  filter: drop-shadow(0 0 2px rgba(255,255,255,.35));
+}
+.controller.edit .abxy .button.pressed::after {
+  /* Keep the cut-out in the triangle black while pressed. */
+}
+.controller.edit .abxy .y.pressed::before {
+  background: #dcdcdc;
+}
+.controller.edit .stick.pressed {
+  box-shadow:
+    0 0 7px rgba(255,255,255,.85),
+    0 0 14px rgba(255,255,255,.3);
+}
+.controller.edit .meta.pressed,
+.controller.edit .back.pressed,
+.controller.edit .start.pressed {
+  filter: brightness(1.35) drop-shadow(0 0 6px rgba(255,255,255,.8));
+}
