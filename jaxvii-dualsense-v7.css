@@ -1,0 +1,164 @@
+/* JAXVII DualSense V7 — centered overlay with the live GamepadViewer layout */
+@import url("https://yurius564.github.io/GamepadViewerDualSense/default.css");
+
+html, body {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  overflow: hidden !important;
+}
+
+/* Centre the complete 941 x 754 controller in the browser/OBS canvas.
+   This overrides the overlay page's default bottom-right anchoring. */
+.controller.edit {
+  position: fixed !important;
+  left: 50% !important;
+  top: 50% !important;
+  right: auto !important;
+  bottom: auto !important;
+  margin: 0 !important;
+  transform: translate(-50%, -50%) !important;
+  filter:
+    drop-shadow(0 0 2px rgba(255,255,255,.48))
+    drop-shadow(0 5px 10px rgba(0,0,0,.25));
+  z-index: 9999 !important;
+}
+
+/* Touchpad: clean white frame, black face, compact bold wordmark. */
+.controller.edit .touchpad {
+  background: linear-gradient(145deg, #171717, #050505) !important;
+  border: 3px solid rgba(245,245,245,.95);
+  border-radius: 20px;
+  box-sizing: border-box;
+  box-shadow:
+    0 0 5px rgba(255,255,255,.55),
+    0 0 12px rgba(255,255,255,.16),
+    inset 0 0 12px rgba(255,255,255,.04);
+  overflow: hidden;
+}
+.controller.edit .touchpad::after {
+  content: "JAXVII";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-family: "Arial Black", Arial, sans-serif;
+  font-size: 38px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 1.5px;
+  line-height: 1;
+  text-shadow: 0 0 5px rgba(255,255,255,.55), 0 0 12px rgba(255,255,255,.2);
+  pointer-events: none;
+}
+
+/* Face buttons: retain their original placement, replace only their artwork. */
+.controller.edit .abxy .button {
+  position: absolute;
+  background: #080808 !important;
+  background-image: none !important;
+  border: 2px solid #e8e8e8;
+  border-radius: 50%;
+  box-sizing: border-box;
+  box-shadow: 0 0 4px rgba(255,255,255,.28);
+}
+.controller.edit .abxy .button::after {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f5f5f5;
+  font-family: Arial, sans-serif;
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1;
+  text-shadow: 0 0 5px rgba(255,255,255,.3);
+  pointer-events: none;
+}
+.controller.edit .abxy .a::after { content: "×"; }
+.controller.edit .abxy .b::after { content: "○"; font-size: 28px; }
+.controller.edit .abxy .x::after { content: "□"; font-size: 27px; }
+.controller.edit .abxy .y::after { content: "△"; font-size: 28px; }
+
+/* D-pad: black keys with a fine white edge and white directional marks. */
+.controller.edit .dpad .face {
+  position: absolute;
+  background: #080808 !important;
+  background-image: none !important;
+  border: 2px solid #e8e8e8;
+  border-radius: 9px;
+  box-sizing: border-box;
+  box-shadow: 0 0 4px rgba(255,255,255,.25);
+}
+.controller.edit .dpad .face::after {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f5f5f5;
+  font-family: Arial, sans-serif;
+  font-size: 19px;
+  line-height: 1;
+  pointer-events: none;
+}
+.controller.edit .dpad .up::after { content: "▲"; }
+.controller.edit .dpad .down::after { content: "▼"; }
+.controller.edit .dpad .left::after { content: "◀"; }
+.controller.edit .dpad .right::after { content: "▶"; }
+
+/* Sticks: dark centres, restrained white ring. */
+.controller.edit .stick {
+  background: radial-gradient(circle, #292929 0 48%, #090909 51% 65%, #e5e5e5 67% 71%, #090909 73%) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255,255,255,.3);
+  border-radius: 50%;
+  box-sizing: border-box;
+  box-shadow: 0 0 5px rgba(255,255,255,.25);
+}
+
+/* Shoulder buttons: subtle white outlines, no large white slabs. */
+.controller.edit .bumper {
+  background: rgba(255,255,255,.025) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255,255,255,.55);
+  border-radius: 10px;
+  box-sizing: border-box;
+  opacity: .55;
+}
+.controller.edit .bumper.pressed {
+  opacity: 1;
+  background: rgba(255,255,255,.18) !important;
+  box-shadow: 0 0 7px rgba(255,255,255,.8);
+}
+.controller.edit .trigger {
+  opacity: .08;
+  filter: brightness(0) invert(1);
+}
+.controller.edit .trigger.pressed {
+  opacity: .7 !important;
+  filter: brightness(0) invert(1) drop-shadow(0 0 5px rgba(255,255,255,.8));
+}
+
+/* Live input feedback: soft white glow, brighter fill only while pressed. */
+.controller.edit .abxy .button.pressed,
+.controller.edit .dpad .face.pressed {
+  background: #dedede !important;
+  box-shadow: 0 0 6px rgba(255,255,255,.8), 0 0 13px rgba(255,255,255,.3);
+}
+.controller.edit .abxy .button.pressed::after,
+.controller.edit .dpad .face.pressed::after {
+  color: #080808;
+  text-shadow: none;
+}
+.controller.edit .stick.pressed {
+  box-shadow: 0 0 7px rgba(255,255,255,.85), 0 0 14px rgba(255,255,255,.3);
+}
+.controller.edit .meta.pressed,
+.controller.edit .back.pressed,
+.controller.edit .start.pressed {
+  filter: brightness(1.35) drop-shadow(0 0 6px rgba(255,255,255,.8));
+}
